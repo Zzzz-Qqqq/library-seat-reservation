@@ -3,6 +3,9 @@
 ## 项目说明
 本系统面向高校图书馆自习场景，支持查看自习室座位状态、按日期和区域预约座位、填写预约人信息、取消预约，并在浏览器本地保存演示数据。
 
+- 源码仓库：https://github.com/Zzzz-Qqqq/library-seat-reservation
+- 线上预览：https://library-seat-reservation-rgzq.vercel.app
+
 ## 主要功能
 - 自习室分区展示：A区靠窗、B区中央、C区静音区；
 - 座位状态标识：空闲、已预约、已取消；
