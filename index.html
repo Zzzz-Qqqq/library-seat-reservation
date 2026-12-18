@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图书馆自习室座位预约系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">图</span>
+      <div>
+        <h1>图书馆自习室座位预约系统</h1>
+        <p>查看座位状态，选择合适时段完成预约</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="myReservationBtn" class="secondary">我的预约</button>
+      <button id="refreshBtn" class="secondary">刷新座位</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel stats">
+      <div>
+        <span class="label">今日日期</span>
+        <strong id="todayText">--</strong>
+      </div>
+      <div>
+        <span class="label">空闲座位</span>
+        <strong id="freeCount">0</strong>
+      </div>
+      <div>
+        <span class="label">已预约</span>
+        <strong id="reservedCount">0</strong>
+      </div>
+      <div>
+        <span class="label">预约记录</span>
+        <strong id="reservationCount">0</strong>
+      </div>
+    </section>
+
+    <section class="panel filter-panel">
+      <label>选择日期
+        <input type="date" id="datePicker" />
+      </label>
+      <label>区域筛选
+        <select id="areaFilter">
+          <option value="全部">全部区域</option>
+          <option value="A区靠窗">A区靠窗</option>
+          <option value="B区中央">B区中央</option>
+          <option value="C区静音">C区静音</option>
+        </select>
+      </label>
+      <label>时段筛选
+        <select id="periodFilter">
+          <option value="全部">全部时段</option>
+          <option value="上午">上午 08:00-12:00</option>
+          <option value="下午">下午 14:00-18:00</option>
+          <option value="晚间">晚间 18:30-21:30</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="seat-map" id="seatMap"></section>
+
+    <section class="panel legend">
+      <span><i class="seat seat-free"></i>空闲可预约</span>
+      <span><i class="seat seat-reserved"></i>已被预约</span>
+      <span><i class="seat seat-canceled"></i>已取消</span>
+    </section>
+  </main>
+
+  <dialog id="reservationDialog">
+    <form method="dialog" id="reservationForm">
+      <div class="dialog-head">
+        <h2>预约座位</h2>
+        <button type="button" id="closeDialog" class="icon-btn" aria-label="关闭">×</button>
+      </div>
+      <div class="seat-summary" id="seatSummary"></div>
+      <div class="form-grid">
+        <label>姓名
+          <input id="visitorName" type="text" maxlength="20" placeholder="请输入姓名" required />
+        </label>
+        <label>学号
+          <input id="studentNo" type="text" maxlength="20" placeholder="请输入学号" required />
+        </label>
+        <label>日期
+          <input id="dialogDate" type="date" required />
+        </label>
+        <label>时段
+          <select id="dialogPeriod" required>
+            <option value="">请选择时段</option>
+            <option value="上午">上午 08:00-12:00</option>
+            <option value="下午">下午 14:00-18:00</option>
+            <option value="晚间">晚间 18:30-21:30</option>
+          </select>
+        </label>
+      </div>
+      <label class="note-label">备注
+        <textarea id="remark" maxlength="100" rows="3" placeholder="可填写静音、插座等需求"></textarea>
+      </label>
+      <p class="warning">提交前请核对日期和时段；重复选择同一时段将被拦截。</p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="secondary">取消</button>
+        <button type="submit" class="primary">确认预约</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="myDialog">
+    <div class="dialog-head">
+      <h2>我的预约</h2>
+      <button type="button" id="closeMyDialog" class="icon-btn" aria-label="关闭">×</button>
+    </div>
+    <div id="myList" class="my-list"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
